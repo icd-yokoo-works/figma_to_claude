@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Astro + Tailwind CSS v4 project template with Claude Code workflow",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.22.0"
   },
   "scripts": {
     "dev": "astro dev",
