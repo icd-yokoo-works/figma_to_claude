@@ -1,0 +1,143 @@
+---
+// Generic Footer Component
+---
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3 class="footer-title">Your Company</h3>
+        <p class="footer-text">
+          Building amazing websites with Astro and Tailwind CSS.
+        </p>
+      </div>
+
+      <div class="footer-section">
+        <h4 class="footer-heading">Quick Links</h4>
+        <nav class="footer-links">
+          <a href="/" class="footer-link">Home</a>
+          <a href="/about" class="footer-link">About</a>
+          <a href="/services" class="footer-link">Services</a>
+          <a href="/contact" class="footer-link">Contact</a>
+        </nav>
+      </div>
+
+      <div class="footer-section">
+        <h4 class="footer-heading">Follow Us</h4>
+        <nav class="footer-links">
+          <a href="#" class="footer-link">Twitter</a>
+          <a href="#" class="footer-link">LinkedIn</a>
+          <a href="#" class="footer-link">GitHub</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        &copy; {new Date().getFullYear()} Your Company. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: #1f2937;
+    color: #f9fafb;
+    padding: 3rem 0 1.5rem;
+    margin-top: auto;
+  }
+
+  .footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .footer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .footer-heading {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .footer-text {
+    color: #d1d5db;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-link {
+    color: #d1d5db;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-link:hover {
+    color: #ffffff;
+  }
+
+  .footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid #374151;
+    text-align: center;
+  }
+
+  .footer-copyright {
+    color: #9ca3af;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  @media (max-width: 767px) {
+    .footer {
+      padding: 2rem 0 1rem;
+    }
+
+    .footer-container {
+      padding: 0 1rem;
+    }
+
+    .footer-content {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-title {
+      font-size: 1.125rem;
+    }
+
+    .footer-heading {
+      font-size: 0.875rem;
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+    }
+  }
+</style>
