@@ -40,8 +40,7 @@ Root/
 │   │       ├── 2026-11-02-news1.md
 │   │       └── 2026-11-03-news2.md
 │   ├── styles/           # グローバルスタイル
-│   │   ├── global.css    # グローバルスタイル（Tailwind v4対応）
-│   │   └── input.css     # Tailwind v4設定（@theme ディレクティブ）
+│   │   └── global.css    # グローバルスタイル + Tailwind v4設定（@theme ディレクティブ）
 │   ├── utils/            # ユーティリティ関数
 │   │   ├── date.ts       # 日付フォーマッティング
 │   │   ├── slug.ts       # スラッグ生成
@@ -157,7 +156,7 @@ const news = await getCollection('news');
 
 ### スタイリング
 - Tailwind CSS v4を使用（`class="..."`で使用）
-- デザイントークンは `src/styles/input.css` の `@theme` ディレクティブに定義
+- デザイントークンは `src/styles/global.css` の `@theme` ディレクティブに定義
 - グローバルスタイルは `src/styles/global.css` に配置
 - コンポーネントスコープのスタイルは `<style>` タグ内に記述
 - 設定ファイル不要（`astro.config.mjs` で `@tailwindcss/vite` プラグインを使用）

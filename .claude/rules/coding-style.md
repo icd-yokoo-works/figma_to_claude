@@ -217,7 +217,95 @@ HTML + Tailwind CSS でのコーディングスタイル規約を定義します
 - `margin: 0;` → `m-0`
 - `font-size`, `font-weight`, `line-height` を明示的に指定
 
-## 3. セマンティックHTML
+## 3. Tailwind CSS スタイリング規約
+
+### 基本原則
+**スタイリングはTailwind CSSを使用すること。カラーや余白はハードコードせず、必ず global.css に定義されたFigma由来のカスタムテーマクラスを使用すること。**
+
+### 禁止事項
+以下のようなハードコードされた値の使用は**禁止**:
+- カラーコード: `bg-[#fff]`, `text-[#333]`, `border-[#e5e7eb]`
+- 任意値のスペーシング: `p-[17px]`, `m-[23px]`, `gap-[15px]`
+- 任意値のサイズ: `w-[345px]`, `h-[123px]`
+
+### 推奨事項
+`global.css` に定義されたカスタムテーマクラスを使用する:
+
+**カラー**:
+```html
+<!-- 正しい: カスタムテーマクラスを使用 -->
+<div class="bg-brand-primary text-brand-white border-brand-gray">
+  ...
+</div>
+
+<!-- 間違い: ハードコード -->
+<div class="bg-[#2f2c77] text-[#ffffff] border-[#e5e7eb]">
+  ...
+</div>
+```
+
+**スペーシング**:
+```html
+<!-- 正しい: カスタムテーマクラスを使用 -->
+<section class="py-section-vertical px-section-horizontal gap-section">
+  ...
+</section>
+
+<!-- 間違い: 任意値のハードコード -->
+<section class="py-[80px] px-[40px] gap-[32px]">
+  ...
+</section>
+```
+
+**フォント**:
+```html
+<!-- 正しい: カスタムテーマクラスを使用 -->
+<h1 class="font-heading text-heading-lg">見出し</h1>
+<p class="font-body text-body-md">本文</p>
+
+<!-- 間違い: ハードコード -->
+<h1 class="font-[700] text-[48px]">見出し</h1>
+<p class="font-[400] text-[16px]">本文</p>
+```
+
+### global.css の例
+```css
+@theme {
+  /* ブランドカラー */
+  --color-brand-primary: #2f2c77;
+  --color-brand-secondary: #e8344a;
+  --color-brand-white: #ffffff;
+  --color-brand-black: #000000;
+  --color-brand-gray: #e5e7eb;
+
+  /* スペーシング */
+  --spacing-section-vertical: 5rem;
+  --spacing-section-horizontal: 2.5rem;
+  --spacing-section: 2rem;
+
+  /* フォント */
+  --font-family-heading: "Noto Sans JP", sans-serif;
+  --font-family-body: "Noto Sans JP", sans-serif;
+  --font-size-heading-lg: 3rem;
+  --font-size-body-md: 1rem;
+}
+```
+
+### 例外
+以下の場合のみ、任意値の使用を許容する:
+- Figmaデザインで一度しか使われない固有の値
+- デザイントークンとして定義するほど汎用性がない値
+- プロトタイプ段階での一時的な調整
+
+ただし、その場合もコメントで理由を記載すること:
+```html
+<!-- 例外: このセクションのみの固有の高さ -->
+<section class="h-[870px]">
+  ...
+</section>
+```
+
+## 4. セマンティックHTML
 
 ### 構造の例
 ```html
@@ -244,7 +332,7 @@ HTML + Tailwind CSS でのコーディングスタイル規約を定義します
 - セクションは `<section>` で id 属性を付与
 - 独立したコンテンツは `<article>`
 
-## 4. 画像の alt 属性
+## 5. 画像の alt 属性
 
 ### ルール
 - **意味のある画像**: 内容を説明する alt テキスト
@@ -265,7 +353,7 @@ HTML + Tailwind CSS でのコーディングスタイル規約を定義します
 </a>
 ```
 
-## 5. クラス名の順序
+## 6. クラス名の順序
 
 ### 推奨順序（読みやすさのため）
 1. レイアウト（flex, grid, block など）
@@ -281,7 +369,7 @@ HTML + Tailwind CSS でのコーディングスタイル規約を定義します
 </div>
 ```
 
-## 6. コメント
+## 7. コメント
 
 ### ルール
 - セクションの区切りにコメント
@@ -302,7 +390,7 @@ HTML + Tailwind CSS でのコーディングスタイル規約を定義します
 </section>
 ```
 
-## 7. コード整形
+## 8. コード整形
 
 ### インデント
 - 2スペース（Prettier / Astro標準）
