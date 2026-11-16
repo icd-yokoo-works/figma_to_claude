@@ -227,13 +227,28 @@ Figmaのフレーム幅を基準にブレークポイントを決める:
    - iPad (768px)
    - Desktop (1440px)
 
-### Playwrightでのスクリーンショット確認
-```bash
-# SPサイズ (375px)
-node .compare/shot.mjs "http://localhost:4321" 375 .compare/actual/SP.png .compare/design/SP.png
+### Figma公式デザインスキル (frontend-design) での確認
 
-# PCサイズ (1440px)
-node .compare/shot.mjs "http://localhost:4321" 1440 .compare/actual/PC.png .compare/design/PC.png
+レスポンシブ対応の確認には、`/frontend-design` スキルを使用します。
+
+**手順**:
+1. 開発サーバーを起動（`npm run dev`）
+2. 各ブレークポイント（SP, Tablet, PC）ごとに `/frontend-design` スキルを実行
+3. FigmaのURL（フレーム指定）と、実装したページのURLを指定
+4. スキルが自動的にFigmaデザインと実装を比較し、差分を指摘
+
+**例（SPサイズ）**:
+```
+/frontend-design
+Figma URL: https://www.figma.com/design/[fileKey]/[fileName]?node-id=[SP-nodeId]
+実装URL: http://localhost:4321
+```
+
+**例（PCサイズ）**:
+```
+/frontend-design
+Figma URL: https://www.figma.com/design/[fileKey]/[fileName]?node-id=[PC-nodeId]
+実装URL: http://localhost:4321
 ```
 
 ## 10. チェックリスト
@@ -253,8 +268,8 @@ node .compare/shot.mjs "http://localhost:4321" 1440 .compare/actual/PC.png .comp
 
 ### テスト時
 - [ ] Chrome DevTools で各デバイスサイズを確認
-- [ ] Playwright で各サイズのスクリーンショット撮影
-- [ ] pixelmatch で Figma と比較
+- [ ] `/frontend-design` スキルで各ブレークポイント（SP, Tablet, PC）のFigmaデザインと比較
+- [ ] 指摘された差分をすべて修正
 - [ ] 横向き・縦向きの両方を確認
 - [ ] タッチ操作を考慮（ボタンサイズ、タップ領域）
 

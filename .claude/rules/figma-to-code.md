@@ -8,7 +8,6 @@ Figmaデザインからコードへ変換する際の基本ルールを定義し
 - **メタデータ**: フレームの幅・高さ（ビューポート設定に使用）
 - **デザインコンテキスト**: レイアウト・スタイル情報
 - **変数定義**: 色・フォント・余白などのデザイントークン
-- **スクリーンショット**: 正解画像（`.compare/design/<frame>.png` に保存）
 
 ### 取得手順
 1. FigmaのURLからfileKeyとnodeIdを抽出
@@ -17,7 +16,6 @@ Figmaデザインからコードへ変換する際の基本ルールを定義し
    - `src/styles/global.css` の `@theme` ブロックに変換・定義
 3. `get_metadata` でフレーム寸法を取得
 4. `get_design_context` でレイアウト情報を取得
-5. `get_screenshot` で正解画像を保存（`.compare/design/<frame>.png`）
 
 **重要**: 初回コーディング時は、`get_variable_defs` を最初に実行し、デザイントークンを定義してから実装を開始すること。これにより、ハードコードされた値（`bg-[#...]`, `p-[17px]`）を使用せず、一貫性のあるスタイリングが可能になります。
 
@@ -350,7 +348,31 @@ npm run dev    # 開発サーバー起動
 npm run build  # 本番ビルド
 ```
 
-## 9. 完成条件チェックリスト
+## 9. 差分チェック
+
+### Figma公式デザインスキル (frontend-design) を使用
+
+実装完了後、Figmaデザインとの差分を確認するには、`/frontend-design` スキルを使用します。
+
+**手順**:
+1. 開発サーバーを起動（`npm run dev`）
+2. `/frontend-design` スキルを実行
+3. FigmaのURL（またはfileKeyとnodeId）と、実装したページのURLを指定
+4. スキルが自動的にFigmaデザインと実装を比較し、差分を指摘
+
+**利点**:
+- Playwright + pixelmatch による画像比較より高速
+- 視覚的な差分だけでなく、構造やスタイルの差分も検出
+- 修正提案を自動生成
+
+**例**:
+```
+/frontend-design
+Figma URL: https://www.figma.com/design/[fileKey]/[fileName]?node-id=[nodeId]
+実装URL: http://localhost:4321
+```
+
+## 10. 完成条件チェックリスト
 
 ### デザイントークン（初回のみ）
 - [ ] Figma Variables を `get_variable_defs` で取得済み
@@ -361,7 +383,6 @@ npm run build  # 本番ビルド
 - [ ] 任意値（`bg-[#...]`, `p-[17px]`）を使用せず、カスタムクラスを使用
 
 ### アセット
-- [ ] 全フレームの `.compare/design/<frame>.png` が保存されている
 - [ ] Figmaから実際の画像を書き出し、`public/images/` に保存済み
 - [ ] SVG/PNG画像が適切な解像度で保存されている
 
@@ -378,3 +399,7 @@ npm run build  # 本番ビルド
 - [ ] モバイルファーストで記述されている
 - [ ] 主要なブレークポイント（md:, lg:）で調整されている
 - [ ] レスポンシブ対応が完了している
+
+### 差分チェック
+- [ ] `/frontend-design` スキルでFigmaデザインとの差分を確認済み
+- [ ] 指摘された差分をすべて修正済み
