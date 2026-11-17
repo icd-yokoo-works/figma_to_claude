@@ -47,17 +47,20 @@ Playwrightでの撮影・pixelmatch比較・差分の修正ループは **`figma
 詳細なディレクトリ構成は `figma-to-code.md` を参照。
 
 主要な成果物:
-- `src/input.css` - デザイントークン定義
-- `src/pages/index.astro` - 実装HTML
-- `dist/output.css` - Tailwindビルド結果
-- `public/images/` - 画像・SVG
-- `.compare/design/<frame>.png` - 正解画像
+- `src/styles/global.css` - Tailwind v4 の読み込み + `@theme` によるデザイントークン定義
+- `src/layouts/BaseLayout.astro` - 共通レイアウト（Header / Footer / フォント読み込み）
+- `src/components/*.astro` - 再利用コンポーネント（Header, Footer, Card, Button など）
+- `src/pages/index.astro` - ページ実装（その他ページは `src/pages/<path>/index.astro`）
+- `public/images/` - 画像・SVG（アイコンは `public/icons/`、ロゴは `public/logos/`）
+- `dist/` - `npm run build` によるビルド結果（Tailwind は `@tailwindcss/vite` 経由で自動ビルド）
 
 ## 完了条件
 
-- [ ] 全フレームの `.compare/design/<frame>.png` が保存済み
-- [ ] `src/pages/index.astro` または `index.html` が実装済み
-- [ ] `dist/output.css` がビルド済み
-- [ ] 画像が `public/images/` に保存済み
+- [ ] `src/styles/global.css` の `@theme` にFigma Variables由来のデザイントークンが定義済み
+- [ ] 任意値（`bg-[#...]`, `p-[17px]` など）を使わず、テーマクラスで実装済み（例外はコメントで理由を記載）
+- [ ] 共通パーツが `src/components/` にコンポーネント化され、`BaseLayout.astro` 経由で使用されている
+- [ ] `src/pages/index.astro`（および対象ページ）が実装済み
+- [ ] 画像が `public/images/` に保存済み（仮画像・プレースホルダなし）
+- [ ] `npm run build` がエラーなく完了する
 - [ ] フレーム名・幅・高さの一覧をユーザーに提示済み
-- [ ] 次工程: `figma-html-compare-fix` スキルでスクリーンショット比較・修正（ユーザーが希望した場合）
+- [ ] 次工程: `npm run dev` で開発サーバーを起動し、`/frontend-design` スキルでFigmaデザインとの差分確認・修正（ユーザーが希望した場合）

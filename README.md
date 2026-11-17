@@ -21,9 +21,21 @@ Claude Codeを活用したAI駆動型開発フローを採用しています。
 - **Tailwind CSS** 4.3.5 - ユーティリティファーストCSSフレームワーク
 - **TypeScript** 5.3.0 - 型安全な開発
 
-### 開発ツール
-- **Node.js** >= 22.22.0
+### 開発ツール（事前準備）
+- **Node.js** >= 22.22.0 
+  https://nodejs.org/ja/download
+- **git**
+  https://git-scm.com/install/windows
 - **Claude Code** - AI駆動型開発環境（オプション）
+- エディタ、VS Code、 Zed、 Cursorなど
+  
+  環境設定 ※VS Codeの場合
+  ```
+  【ターミナルのデフォルトをgitに変更する】
+  1. VS Codeで Ctrl + Shift + P（Macは Cmd + Shift + P）を押し、コマンドパレットを開きます。
+  2. Terminal: Select Default Profile（日本語表示の場合は「ターミナル: 既定のプロファイルの選択」）と入力して選択します。
+  3. 表示される一覧から Git Bash を選択します。
+  ```
 
 ---
 

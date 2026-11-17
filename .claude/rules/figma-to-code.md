@@ -87,7 +87,7 @@ get_variable_defs(fileKey)
 
 #### ステップ3: Tailwind v4へのマッピング
 
-**方法A: `src/styles/global.css` の `@theme` ディレクティブを使用（推奨）**
+**`src/styles/global.css` の `@theme` ディレクティブを使用（推奨）**
 
 Tailwind CSS v4では、`@theme` ブロックでカスタムトークンを直接定義します。
 
@@ -138,35 +138,6 @@ Tailwind CSS v4では、`@theme` ブロックでカスタムトークンを直�
 <h1 class="font-heading text-heading-lg font-bold">
   見出し
 </h1>
-```
-
-**方法B: `tailwind.config.js` を使用（Tailwind v3以前）**
-
-※ Tailwind v4では `@theme` が推奨されますが、v3以前の場合は以下の方法を使用します。
-
-```javascript
-/** @type {import('tailwindcss').Config} */
-export default {
-  theme: {
-    extend: {
-      colors: {
-        'brand-primary': 'var(--color-brand-primary)',
-        'brand-secondary': 'var(--color-brand-secondary)',
-        'neutral-white': 'var(--color-neutral-white)',
-        'neutral-gray-100': 'var(--color-neutral-gray-100)',
-      },
-      spacing: {
-        'section-vertical': 'var(--spacing-section-vertical)',
-        'section-horizontal': 'var(--spacing-section-horizontal)',
-        'gap-large': 'var(--spacing-gap-large)',
-      },
-      fontFamily: {
-        'heading': 'var(--font-family-heading)',
-        'body': 'var(--font-family-body)',
-      },
-    },
-  },
-}
 ```
 
 ### 重要原則
@@ -361,7 +332,6 @@ npm run build  # 本番ビルド
 4. スキルが自動的にFigmaデザインと実装を比較し、差分を指摘
 
 **利点**:
-- Playwright + pixelmatch による画像比較より高速
 - 視覚的な差分だけでなく、構造やスタイルの差分も検出
 - 修正提案を自動生成
 
@@ -388,7 +358,6 @@ Figma URL: https://www.figma.com/design/[fileKey]/[fileName]?node-id=[nodeId]
 
 ### スタイリング
 - [ ] フォントが正しく読み込まれている（Google Fonts等）
-- [ ] `dist/output.css` がビルド済み
 - [ ] グローバルスタイルのリセットが適用されている
 
 ### HTML構造
