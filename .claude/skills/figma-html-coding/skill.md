@@ -2,7 +2,6 @@
 
 Figmaからデザインを取得し、HTML + Tailwind CSSで実装するところまでを担当する。
 Static Site Generatorとして Astroを使用する (https://astro.build/)
-Playwrightでの撮影・pixelmatch比較・差分の修正ループは **`figma-html-compare-fix` スキル** が担当する(このスキルでは行わない)。
 
 ## 参照ルール
 

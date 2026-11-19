@@ -32,7 +32,7 @@ Figmaのフレーム幅を基準にブレークポイントを決める:
 
 **例**:
 ```html
-<!-- SP 375px / PC 1440px の場合 -->
+<!-- SP 375px / PC 1280px の場合 -->
 <section class="py-16 md:py-32">
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-16">
     ...
@@ -225,7 +225,7 @@ Figmaのフレーム幅を基準にブレークポイントを決める:
 3. 主要なデバイスサイズでテスト:
    - iPhone SE (375px)
    - iPad (768px)
-   - Desktop (1440px)
+   - Desktop (1280px)
 
 ### Figma公式デザインスキル (frontend-design) での確認
 

@@ -35,7 +35,6 @@ astro-tailwind-template/
 - `node_modules/` - 依存関係（npm installで再生成）
 - `.astro/` - ビルドキャッシュ（自動生成）
 - `dist/` - ビルド出力（自動生成）
-- `.compare/` - デザイン比較ツール（元プロジェクト固有）
 - `.env.local` - 環境変数（プロジェクト固有）
 - `.mcp.json` - MCP設定（プロジェクト固有）
 - `download-assets.sh` - アセットダウンロードスクリプト（元プロジェクト固有）

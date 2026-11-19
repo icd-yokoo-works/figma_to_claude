@@ -20,7 +20,7 @@
 【要件】
 - Astro 7.x + Tailwind CSS v4で実装
 - セマンティックなHTML（header/main/section/nav等）
-- レスポンシブ対応（PC: 1440px / SP: 375px）
+- レスポンシブ対応（PC: 1280px / SP: 375px）
 - Figmaの変数（色・フォント・余白）を活用
 - 画像・アイコンは全てFigmaから取得
 
@@ -28,8 +28,6 @@
 1. フレームの幅・高さを確認
 2. 使用されている色・フォント変数を確認
 3. コンポーネント構造を確認
-
-実装完了後、次のステップで /figma-html-compare-fix を実行します。
 ```
 
 ### パターンB: コンポーネント単位での実装
@@ -99,32 +97,10 @@ https://www.figma.com/design/xxxxxxxx?node-id=xxx-xxx
 
 ## 🎨 デザイン比較・修正時
 
-### パターンE: スクリーンショット比較の開始
-
-```
-/figma-html-compare-fix
-
-実装したページとFigmaデザインの比較を開始してください。
-
-【対象ページ】
-- PC版: [ページ名] (1440px)
-- SP版: [ページ名] (375px)
-
-【比較の重点箇所】
-- ヘッダーの高さと余白
-- テキストのフォントサイズ・行間
-- セクション間の余白
-- 画像・アイコンのサイズと配置
-
-【目標】
-- 赤重ね比較で差分率 3% 未満
-- 高さの差 ±20px 以内
-```
-
 ### パターンF: 特定箇所の修正指示
 
 ```
-スクリーンショット比較の結果、以下の箇所に差分があります:
+Figmaデザインとの比較の結果、以下の箇所に差分があります:
 
 【差分箇所と修正内容】
 1. ヘッダー部分
@@ -138,8 +114,6 @@ https://www.figma.com/design/xxxxxxxx?node-id=xxx-xxx
 3. カード間の余白
    - gap が不足（実装: 16px / デザイン: 24px）
    - gap-6 に変更
-
-修正後、再度スクリーンショット比較を実行してください。
 ```
 
 ---
@@ -211,7 +185,7 @@ https://www.figma.com/design/xxxxxxxx?node-id=xxx-xxx
 https://www.figma.com/design/xxxxxxxx?node-id=123-456
 
 【実装要件】
-- PC版 (1440px): node-id 123-456
+- PC版 (1280px): node-id 123-456
 - SP版 (375px): node-id 123-789
 - 背景画像はFigmaから取得（public/images/に配置）
 - 見出しはh1タグ、Google Fonts "Noto Sans JP" Bold使用
@@ -283,15 +257,6 @@ https://www.figma.com/design/xxxxxxxx?node-id=xxx-xxx
 - 適切な余白（section間: 80px PC / 40px SP）
 ```
 
-### ステップ4: 比較・修正
-
-```
-/figma-html-compare-fix
-
-実装完了後、デザインとの比較を開始してください。
-差分が3%未満になるまで調整します。
-```
-
 ---
 
 ## 💡 Tips: より効率的な指示のために
@@ -311,7 +276,6 @@ https://www.figma.com/design/xxxxxxxx?node-id=xxx-xxx
 「フォントはNoto Sans JP、ウェイトはRegular(400)とBold(700)のみ」
 
 ### 4. 完了条件を定義
-「差分率3%未満」
 「ビルドエラーなし」
 「全てのリンクが動作する」
 
@@ -337,11 +301,6 @@ public/
 ├── images/      # 画像ファイル
 ├── icons/       # アイコン
 └── logos/       # ロゴ
-
-.compare/        # スクリーンショット比較用（gitignore推奨）
-├── design/      # Figma正解画像
-├── actual/      # 実装スクリーンショット
-└── diff/        # 差分画像・ビューア
 ```
 
 ---
