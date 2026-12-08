@@ -154,7 +154,16 @@ npm run preview
 
 ## デプロイメント
 
-### Netlify
+
+### 静的ホスティング（）
+
+```bash
+npm run build
+```
+
+`dist/` ディレクトリの内容を任意の静的ホスティングサービスにアップロード
+
+### Netlify （ ← おそらく使用しない）
 
 ```bash
 npm run build
@@ -167,14 +176,6 @@ npm run build
 ```bash
 npx vercel
 ```
-
-### 静的ホスティング
-
-```bash
-npm run build
-```
-
-`dist/` ディレクトリの内容を任意の静的ホスティングサービスにアップロード
 
 ---
 
@@ -199,5 +200,3 @@ npm run build
    - 直接CSSプロパティを使用することを推奨
 
 ---
-
-**Happy Coding with Claude Code! 🚀**

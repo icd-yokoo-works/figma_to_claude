@@ -14,8 +14,15 @@
 以下のFigmaデザインを実装してください:
 
 【実装対象】
-- PC版: ここにページデザインのリンクを張る ※MCPのリンク
-- SP版: ここにページデザインのリンクを張る ※MCPのリンク
+- コンポーネント
+@https://www.figma.com/design/xxxxxxxx?node-id=xxx-xxx
+
+- PC版: 
+@https://www.figma.com/design/xxxxxxxx?node-id=xxx-xxx
+
+- SP版: 
+@https://www.figma.com/design/xxxxxxxx?node-id=xxx-xxx
+
 
 【要件】
 - Astro 7.x + Tailwind CSS v4で実装
@@ -28,6 +35,7 @@
 1. フレームの幅・高さを確認
 2. 使用されている色・フォント変数を確認
 3. コンポーネント構造を確認
+
 ```
 
 ### パターンB: コンポーネント単位での実装
